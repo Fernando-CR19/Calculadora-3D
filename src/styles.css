@@ -3,6 +3,7 @@
 /* Paleta */
 :root {
   --black: #1f1f1f;
+  --gray: #2a2a2a;
   --white: #ffffff;
   --red-light: #ed535a;
   --red: #c62828;
@@ -28,8 +29,8 @@
 [data-theme='dark'] {
   --bg-page: var(--black);
   --text-page: var(--white);
-  --bg-brand: var(--white);
-  --text-brand: var(--black);
+  --bg-brand: var(--gray);
+  --text-brand: var(--white);
   --bg-input: var(--white);
   --text-input: var(--black);
   --bg-button: var(--white);

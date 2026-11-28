@@ -9,7 +9,12 @@
   ></button>
 
   <div class="flex gap-2">
-    <button app-icon-button icon="matLightModeOutline" aria-label="Mudar tema do site"></button>
+    <button
+      app-icon-button
+      [icon]="themeIcon()"
+      [aria-label]="themeAriaLabel()"
+      (click)="toggleTheme()"
+    ></button>
 
     <button
       app-icon-button
