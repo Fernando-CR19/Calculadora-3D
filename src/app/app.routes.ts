@@ -20,7 +20,10 @@ export const routes: Routes = [
     loadComponent: () => import('./core/layout/shell/shell').then((m) => m.Shell),
     canActivate: [authGuard],
     children: [
-      { path: '', loadComponent: () => import('./features/home/home').then((m) => m.Home) },
+      {
+        path: '',
+        loadComponent: () => import('./features/orcamento/orcamento').then((m) => m.Orcamento),
+      },
     ],
   },
 ];
