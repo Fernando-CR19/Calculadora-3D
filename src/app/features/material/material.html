@@ -1,5 +1,5 @@
-<section class="border-2 border-black m-2 p-2 flex-1">
-  <header class="border-2 border-black flex justify-between items-center px-2 p-1">
+<section class="m-2 p-2 flex-1">
+  <header class="flex justify-between items-center px-2 p-1">
     <h1>Materiais</h1>
     <button
       type="button"
@@ -8,4 +8,32 @@
       Cadastrar
     </button>
   </header>
+  <div class="bg-brand rounded-lg mt-3 p-2">
+    @if (materiais().length) {
+      <ul class="space-y-2">
+        @for (material of materiais(); track material.uuid) {
+          <li class="flex items-center justify-between bg-surface text-on-surface rounded p-1">
+            <span class="pl-1">{{ material.nome }}</span>
+            <div class="flex justify-between gap-1">
+              <button
+                app-icon-button
+                icon="matEditOutline"
+                variant="surface"
+                [aria-label]="'Editar ' + material.nome"
+              ></button>
+              <button
+                app-icon-button
+                icon="matDeleteOutline"
+                variant="surface"
+                [aria-label]="'Excluir ' + material.nome"
+                class="text-error"
+              ></button>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-on-brand text-center lg:text-start">Nenhum material cadastrado.</p>
+    }
+  </div>
 </section>
