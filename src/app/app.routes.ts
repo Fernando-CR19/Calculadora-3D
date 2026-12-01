@@ -24,6 +24,10 @@ export const routes: Routes = [
         path: '',
         loadComponent: () => import('./features/orcamento/orcamento').then((m) => m.Orcamento),
       },
+      {
+        path: 'materiais',
+        loadComponent: () => import('./features/material/material').then((m) => m.Material),
+      },
     ],
   },
 ];
