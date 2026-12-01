@@ -36,7 +36,7 @@ import { ThemeService } from '../../services/theme-service';
   ],
   host: {
     '(document:keydown.escape)': 'closeMenuAndRestoreFocus()',
-    class: 'flex flex-col min-h-dvh',
+    class: 'flex flex-col min-h-dvh bg-page text-on-page',
   },
 })
 export class Shell {
