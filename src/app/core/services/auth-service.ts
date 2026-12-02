@@ -7,7 +7,7 @@ import {
   UsuarioResponseDto,
   LoginRequestDto,
   LoginResponseDto,
-} from '../../shared/interfaces';
+} from '../models/auth-models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
