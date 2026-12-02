@@ -32,12 +32,3 @@ export interface UsuarioResponseDto {
   nome: string;
   nomeUsuario: string;
 }
-
-export interface MaterialRequestDto {
-  nome: string;
-}
-
-export interface MaterialResponseDto {
-  uuid: string;
-  nome: string;
-}
