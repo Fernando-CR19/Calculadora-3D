@@ -8,32 +8,45 @@
       Cadastrar
     </button>
   </header>
-  <div class="bg-brand rounded-lg mt-3 p-2">
-    @if (materiais().length) {
-      <ul class="space-y-2">
-        @for (material of materiais(); track material.uuid) {
-          <li class="flex items-center justify-between bg-surface text-on-surface rounded p-1">
-            <span class="pl-1">{{ material.nome }}</span>
-            <div class="flex justify-between gap-1">
-              <button
-                app-icon-button
-                icon="matEditOutline"
-                variant="surface"
-                [aria-label]="'Editar ' + material.nome"
-              ></button>
-              <button
-                app-icon-button
-                icon="matDeleteOutline"
-                variant="surface"
-                [aria-label]="'Excluir ' + material.nome"
-                class="text-error"
-              ></button>
-            </div>
-          </li>
-        }
-      </ul>
-    } @else {
-      <p class="text-on-brand text-center lg:text-start">Nenhum material cadastrado.</p>
-    }
-  </div>
+  @if (errorMessage()) {
+    <p role="alert" class="text-error text-left text-balance pl-2 my-5">
+      {{ errorMessage() }}
+    </p>
+    <button
+      type="button"
+      class="bg-button text-on-button ml-2 p-2 rounded-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+      (click)="loadMaterials()"
+    >
+      Tentar novamente
+    </button>
+  } @else {
+    <div class="bg-brand rounded-lg mt-3 p-2">
+      @if (materiais().length) {
+        <ul class="space-y-2">
+          @for (material of materiais(); track material.uuid) {
+            <li class="flex items-center justify-between bg-surface text-on-surface rounded p-1">
+              <span class="pl-1">{{ material.nome }}</span>
+              <div class="flex justify-between gap-1">
+                <button
+                  app-icon-button
+                  icon="matEditOutline"
+                  variant="surface"
+                  [aria-label]="'Editar ' + material.nome"
+                ></button>
+                <button
+                  app-icon-button
+                  icon="matDeleteOutline"
+                  variant="surface"
+                  [aria-label]="'Excluir ' + material.nome"
+                  class="text-error"
+                ></button>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="text-on-brand text-center lg:text-start">Nenhum material cadastrado.</p>
+      }
+    </div>
+  }
 </section>
