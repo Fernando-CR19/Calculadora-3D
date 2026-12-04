@@ -10,8 +10,7 @@ import {
 } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth-service';
-import { HttpErrorResponse } from '@angular/common/http';
-import { ErrorDefaultResponse } from '../../../shared/interfaces';
+import { extractHttpErrorMessage } from '../../../core/utils/http-error-util';
 
 @Component({
   imports: [FormField, RouterLink],
@@ -81,17 +80,10 @@ export class Cadastro {
             state: { successMessage: 'Cadastro realizado com sucesso, pode fazer o login.' },
           });
         },
-        error: (errorResponse: HttpErrorResponse) => {
-          if (errorResponse.status === 0 || errorResponse.error instanceof Error) {
-            this.errorMessage.set(
-              'Não foi possível estabelecer uma conexão com o servidor. Tente novamente mais tarde.',
-            );
-            return;
-          }
-
-          const apiError: ErrorDefaultResponse = errorResponse.error;
-          const message = apiError?.message || 'Erro inesperado ao fazer o cadastro.';
-          this.errorMessage.set(message);
+        error: (errorResponse) => {
+          this.errorMessage.set(
+            extractHttpErrorMessage(errorResponse, 'Erro inesperado ao fazer o cadastro.'),
+          );
         },
       });
     }

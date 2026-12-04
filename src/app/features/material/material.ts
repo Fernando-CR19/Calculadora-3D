@@ -2,10 +2,9 @@ import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { IconButton } from '../../shared/components/icon-button';
 import { provideIcons } from '@ng-icons/core';
 import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/outline';
-import { HttpErrorResponse } from '@angular/common/http';
 import { MaterialService } from './material-service';
 import { MaterialResponseDto } from './material-models';
-import { ErrorDefaultResponse } from '../../shared/interfaces';
+import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 
 @Component({
   imports: [IconButton],
@@ -32,16 +31,10 @@ export class Material implements OnInit {
       next: (materiais) => {
         this.materiais.set(materiais);
       },
-      error: (error: HttpErrorResponse) => {
-        if (error.status === 0 || error.error instanceof Error) {
-          this.errorMessage.set(
-            'Não foi possível estabelecer uma conexão com o servidor. Tente novamente mais tarde.',
-          );
-          return;
-        }
-        const apiError: ErrorDefaultResponse = error.error;
-        const message = apiError?.message || 'Erro inesperado ao carregar os materiais.';
-        this.errorMessage.set(message);
+      error: (error) => {
+        this.errorMessage.set(
+          extractHttpErrorMessage(error, 'Erro inesperado ao carregar os materiais.'),
+        );
       },
     });
   }
