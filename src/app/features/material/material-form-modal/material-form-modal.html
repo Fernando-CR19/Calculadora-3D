@@ -1,0 +1,42 @@
+<form (submit)="salvar($event)">
+  <app-modal title="Novo material" (closed)="cancelar()">
+    <div class="flex flex-col gap-2">
+      <label for="nome" class="text-on-page">Nome:</label>
+      <input
+        [formField]="materialForm.nome"
+        type="text"
+        id="nome"
+        class="border rounded-lg p-2 bg-input text-on-input"
+        placeholder="Digite o nome do material"
+      />
+      @if (materialForm.nome().touched() && materialForm.nome().invalid()) {
+        @for (error of materialForm.nome().errors(); track error.kind) {
+          <span class="text-error">{{ error.message }}</span>
+        }
+      }
+    </div>
+
+    <ng-container modal-actions>
+      <button
+        type="button"
+        class="rounded-lg bg-button text-on-button px-2 py-1 cursor-pointer lg:px-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+        (click)="cancelar()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        class="rounded-lg bg-button text-on-button px-2 py-1 cursor-pointer lg:px-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:cursor-not-allowed disabled:opacity-50"
+        [disabled]="isSaving()"
+      >
+        {{ isSaving() ? 'Salvando...' : 'Adicionar' }}
+      </button>
+    </ng-container>
+    @if (errorMessage()) {
+      <span role="alert" class="text-error text-center text-balance">
+        {{ errorMessage() }}
+      </span>
+    }
+  </app-modal>
+</form>

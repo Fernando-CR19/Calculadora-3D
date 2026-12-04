@@ -6,7 +6,7 @@ import { MaterialService } from './material-service';
 import { MaterialResponseDto } from './material-models';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { Dialog } from '@angular/cdk/dialog';
-import { MaterialFormModal } from './material-form-modal';
+import { MaterialFormModal } from './material-form-modal/material-form-modal';
 
 @Component({
   imports: [IconButton],
