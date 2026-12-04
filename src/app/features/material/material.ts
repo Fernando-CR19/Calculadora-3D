@@ -5,6 +5,8 @@ import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/out
 import { MaterialService } from './material-service';
 import { MaterialResponseDto } from './material-models';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
+import { Dialog } from '@angular/cdk/dialog';
+import { MaterialFormModal } from './material-form-modal';
 
 @Component({
   imports: [IconButton],
@@ -19,7 +21,10 @@ export class Material implements OnInit {
   protected readonly materiais = signal<MaterialResponseDto[]>([]);
   protected readonly errorMessage: WritableSignal<string> = signal('');
 
-  constructor(private readonly materialService: MaterialService) {}
+  constructor(
+    private readonly materialService: MaterialService,
+    private readonly dialog: Dialog,
+  ) {}
 
   ngOnInit(): void {
     this.loadMaterials();
@@ -36,6 +41,19 @@ export class Material implements OnInit {
           extractHttpErrorMessage(error, 'Erro inesperado ao carregar os materiais.'),
         );
       },
+    });
+  }
+
+  protected openCreateMaterialModal(): void {
+    const dialogRef = this.dialog.open<MaterialResponseDto>(MaterialFormModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Novo material',
+    });
+
+    dialogRef.closed.subscribe((materialCriado) => {
+      if (!materialCriado) return;
+      this.loadMaterials();
     });
   }
 }
