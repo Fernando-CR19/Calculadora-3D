@@ -7,6 +7,8 @@ import { MaterialResponseDto } from './material-models';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { Dialog } from '@angular/cdk/dialog';
 import { MaterialFormModal } from './material-form-modal/material-form-modal';
+import { ConfirmModal } from '../../shared/components/confirm-modal';
+import { ConfirmModalData } from '../../shared/interfaces';
 
 @Component({
   imports: [IconButton],
@@ -53,6 +55,24 @@ export class Material implements OnInit {
 
     dialogRef.closed.subscribe((materialCriado) => {
       if (!materialCriado) return;
+      this.loadMaterials();
+    });
+  }
+
+  protected openDeleteMaterialModal(material: MaterialResponseDto): void {
+    const dialogRef = this.dialog.open<boolean, ConfirmModalData>(ConfirmModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Excluir material',
+      data: {
+        titulo: `Excluir: ${material.nome}`,
+        mensagem: `Tem certeza que deseja excluir o ${material.nome}?`,
+        acaoConfirmar: () => this.materialService.deleteMaterial(material.uuid),
+      },
+    });
+
+    dialogRef.closed.subscribe((confirmado) => {
+      if (!confirmado) return;
       this.loadMaterials();
     });
   }

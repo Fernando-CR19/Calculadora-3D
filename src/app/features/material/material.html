@@ -40,6 +40,7 @@
                   variant="surface"
                   [aria-label]="'Excluir ' + material.nome"
                   class="text-error"
+                  (click)="openDeleteMaterialModal(material)"
                 ></button>
               </div>
             </li>
