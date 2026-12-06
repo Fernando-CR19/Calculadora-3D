@@ -17,6 +17,10 @@ export class MaterialService {
     return this.api.get<MaterialResponseDto[]>('/materiais');
   }
 
+  updateMaterial(uuid: string, body: MaterialRequestDto): Observable<MaterialResponseDto> {
+    return this.api.put<MaterialResponseDto, MaterialRequestDto>(`/materiais/${uuid}`, body);
+  }
+
   deleteMaterial(uuid: string): Observable<void> {
     return this.api.delete(`/materiais/${uuid}`);
   }

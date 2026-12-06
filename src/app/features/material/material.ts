@@ -3,7 +3,7 @@ import { IconButton } from '../../shared/components/icon-button';
 import { provideIcons } from '@ng-icons/core';
 import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/outline';
 import { MaterialService } from './material-service';
-import { MaterialResponseDto } from './material-models';
+import { MaterialResponseDto, MaterialFormData } from './material-models';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { Dialog } from '@angular/cdk/dialog';
 import { MaterialFormModal } from './material-form-modal/material-form-modal';
@@ -55,6 +55,22 @@ export class Material implements OnInit {
 
     dialogRef.closed.subscribe((materialCriado) => {
       if (!materialCriado) return;
+      this.loadMaterials();
+    });
+  }
+
+  protected openUpdateMaterialModal(material: MaterialResponseDto): void {
+    const dialogRef = this.dialog.open<MaterialResponseDto, MaterialFormData>(MaterialFormModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Editar material',
+      data: {
+        material,
+      },
+    });
+
+    dialogRef.closed.subscribe((materialAtualizado) => {
+      if (!materialAtualizado) return;
       this.loadMaterials();
     });
   }

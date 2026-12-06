@@ -33,6 +33,7 @@
                   icon="matEditOutline"
                   variant="surface"
                   [aria-label]="'Editar ' + material.nome"
+                  (click)="openUpdateMaterialModal(material)"
                 ></button>
                 <button
                   app-icon-button
