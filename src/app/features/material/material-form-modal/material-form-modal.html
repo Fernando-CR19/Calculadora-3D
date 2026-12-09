@@ -17,19 +17,9 @@
     </div>
 
     <ng-container modal-actions>
-      <button
-        type="button"
-        class="rounded-lg bg-button text-on-button px-2 py-1 cursor-pointer lg:px-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page"
-        (click)="cancelar()"
-      >
-        Cancelar
-      </button>
+      <button app-button type="button" class="px-2 py-1" (click)="cancelar()">Cancelar</button>
 
-      <button
-        type="submit"
-        class="rounded-lg bg-button text-on-button px-2 py-1 cursor-pointer lg:px-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:cursor-not-allowed disabled:opacity-50"
-        [disabled]="isSaving()"
-      >
+      <button app-button type="submit" class="px-2 py-1" [disabled]="isSaving()">
         {{ isSaving() ? 'Salvando...' : buttonLabel }}
       </button>
     </ng-container>

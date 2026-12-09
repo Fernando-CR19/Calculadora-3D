@@ -1,4 +1,5 @@
 import { Observable } from 'rxjs';
+import { ButtonVariant } from '../types';
 
 export interface ConfirmModalData {
   titulo: string;
@@ -6,5 +7,5 @@ export interface ConfirmModalData {
   acaoConfirmar: () => Observable<unknown>;
   textoConfirmar?: string;
   textoProcessando?: string;
-  variantConfirmar?: 'error' | 'default';
+  variantConfirmar?: ButtonVariant;
 }

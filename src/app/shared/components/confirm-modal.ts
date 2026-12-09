@@ -3,10 +3,11 @@ import { Modal } from './modal';
 import { ConfirmModalData } from '../interfaces';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
+import { Button } from './button';
 
 @Component({
   selector: 'app-confirm-modal',
-  imports: [Modal],
+  imports: [Modal, Button],
   template: ` <app-modal [title]="data.titulo" (closed)="cancelar()">
     <div class="flex flex-col gap-2">
       <p>{{ data.mensagem }}</p>
@@ -14,8 +15,9 @@ import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 
     <ng-container modal-actions>
       <button
+        app-button
         type="button"
-        class="rounded-lg bg-button text-on-button px-2 py-1 cursor-pointer lg:px-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:cursor-not-allowed disabled:opacity-50"
+        class="px-2 py-1"
         (click)="cancelar()"
         [disabled]="processando()"
       >
@@ -23,9 +25,10 @@ import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
       </button>
 
       <button
+        app-button
         type="button"
-        class="rounded-lg px-2 py-1 cursor-pointer lg:px-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:cursor-not-allowed disabled:opacity-50"
-        [class]="confirmButtonClasses"
+        class="px-2 py-1"
+        [variant]="data.variantConfirmar ?? 'destructive'"
         (click)="confirmar()"
         [disabled]="processando()"
       >
@@ -49,11 +52,6 @@ export class ConfirmModal {
   private readonly dialogRef = inject(DialogRef<boolean>);
   protected readonly processando = signal(false);
   protected readonly errorMessage: WritableSignal<string> = signal('');
-
-  protected readonly confirmButtonClasses =
-    (this.data.variantConfirmar ?? 'error') === 'error'
-      ? 'bg-error text-on-error'
-      : 'bg-button text-on-button';
 
   protected confirmar(): void {
     this.errorMessage.set('');

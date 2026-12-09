@@ -5,10 +5,11 @@ import { MaterialFormData, MaterialResponseDto } from '../material-models';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { MaterialService } from '../material-service';
 import { extractHttpErrorMessage } from '../../../core/utils/http-error-util';
+import { Button } from '../../../shared/components/button';
 
 @Component({
   selector: 'app-material-form-modal',
-  imports: [Modal, FormField],
+  imports: [Modal, FormField, Button],
   templateUrl: './material-form-modal.html',
 })
 export class MaterialFormModal {

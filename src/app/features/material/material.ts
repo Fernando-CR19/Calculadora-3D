@@ -9,9 +9,10 @@ import { Dialog } from '@angular/cdk/dialog';
 import { MaterialFormModal } from './material-form-modal/material-form-modal';
 import { ConfirmModal } from '../../shared/components/confirm-modal';
 import { ConfirmModalData } from '../../shared/interfaces';
+import { Button } from '../../shared/components/button';
 
 @Component({
-  imports: [IconButton],
+  imports: [IconButton, Button],
   selector: 'app-material',
   templateUrl: './material.html',
   providers: [provideIcons({ matEditOutline, matDeleteOutline })],

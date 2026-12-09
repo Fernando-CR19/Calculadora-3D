@@ -3,9 +3,10 @@ import { form, FormField, required } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth-service';
 import { extractHttpErrorMessage } from '../../../core/utils/http-error-util';
+import { Button } from '../../../shared/components/button';
 
 @Component({
-  imports: [FormField, RouterLink],
+  imports: [FormField, RouterLink, Button],
   selector: 'app-login',
   templateUrl: './login.html',
 })
