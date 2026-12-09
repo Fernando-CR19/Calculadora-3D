@@ -12,9 +12,11 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth-service';
 import { extractHttpErrorMessage } from '../../../core/utils/http-error-util';
 import { Button } from '../../../shared/components/button';
+import { FormInput } from '../../../shared/directives/form-input';
+import { FieldWrapper } from '../../../shared/components/field-wrapper';
 
 @Component({
-  imports: [FormField, RouterLink, Button],
+  imports: [FormField, RouterLink, Button, FieldWrapper, FormInput],
   selector: 'app-cadastro',
   templateUrl: './cadastro.html',
 })

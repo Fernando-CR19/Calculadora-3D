@@ -1,20 +1,13 @@
 <form (submit)="salvar($event)">
   <app-modal [title]="modalTitle" (closed)="cancelar()">
-    <div class="flex flex-col gap-2">
-      <label for="nome" class="text-on-page">Nome:</label>
+    <app-field-wrapper label="Nome:" [field]="materialForm.nome">
       <input
-        [formField]="materialForm.nome"
+        app-form-input
         type="text"
-        id="nome"
-        class="border rounded-lg p-2 bg-input text-on-input"
+        [formField]="materialForm.nome"
         placeholder="Digite o nome do material"
       />
-      @if (materialForm.nome().touched() && materialForm.nome().invalid()) {
-        @for (error of materialForm.nome().errors(); track error.kind) {
-          <span class="text-error">{{ error.message }}</span>
-        }
-      }
-    </div>
+    </app-field-wrapper>
 
     <ng-container modal-actions>
       <button app-button type="button" class="px-2 py-1" (click)="cancelar()">Cancelar</button>

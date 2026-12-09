@@ -26,40 +26,26 @@
       (submit)="onSubmit(); $event.preventDefault()"
       class="flex flex-col gap-6 lg:w-full lg:max-w-4xl lg:text-xl"
     >
-      <div class="flex flex-col">
-        <label for="nome-usuario">Nome de usuário: </label>
+      <app-field-wrapper label="Nome de usuário:" [field]="loginForm.nomeUsuario">
         <input
-          [formField]="loginForm.nomeUsuario"
+          app-form-input
           type="text"
-          id="nome-usuario"
-          class="border border-on-page rounded-lg p-1 bg-input text-on-input"
+          [formField]="loginForm.nomeUsuario"
           autocomplete="username"
           autocapitalize="none"
           autocorrect="off"
           spellcheck="false"
         />
-        @if (loginForm.nomeUsuario().touched() && loginForm.nomeUsuario().invalid()) {
-          @for (error of loginForm.nomeUsuario().errors(); track error.kind) {
-            <span class="text-error">{{ error.message }}</span>
-          }
-        }
-      </div>
+      </app-field-wrapper>
 
-      <div class="flex flex-col">
-        <label for="senha-usuario">Senha: </label>
+      <app-field-wrapper label="Senha:" [field]="loginForm.senha">
         <input
-          [formField]="loginForm.senha"
+          app-form-input
           type="password"
-          id="senha-usuario"
-          class="border border-on-page rounded-lg p-1 bg-input text-on-input"
+          [formField]="loginForm.senha"
           autocomplete="current-password"
         />
-        @if (loginForm.senha().touched() && loginForm.senha().invalid()) {
-          @for (error of loginForm.senha().errors(); track error.kind) {
-            <span class="text-error">{{ error.message }}</span>
-          }
-        }
-      </div>
+      </app-field-wrapper>
 
       <button app-button type="submit" class="mt-5 lg:self-end">Entrar</button>
 

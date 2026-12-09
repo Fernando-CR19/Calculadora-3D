@@ -21,75 +21,47 @@
       (submit)="onSubmit(); $event.preventDefault()"
       class="flex flex-col gap-6 lg:w-full lg:max-w-4xl lg:text-xl"
     >
-      <div class="flex flex-col">
-        <label for="nome">Nome: </label>
+      <app-field-wrapper label="Nome:" [field]="cadastroForm.nome">
         <input
+          app-form-input
           [formField]="cadastroForm.nome"
           type="text"
-          id="nome"
-          class="border border-on-page rounded-lg p-1 bg-input text-on-input"
           autocomplete="name"
           autocapitalize="words"
           autocorrect="off"
           spellcheck="false"
         />
-        @if (cadastroForm.nome().touched() && cadastroForm.nome().invalid()) {
-          @for (error of cadastroForm.nome().errors(); track error.kind) {
-            <span class="text-error">{{ error.message }}</span>
-          }
-        }
-      </div>
+      </app-field-wrapper>
 
-      <div class="flex flex-col">
-        <label for="nome-usuario">Nome de usuário: </label>
+      <app-field-wrapper label="Nome de usuário:" [field]="cadastroForm.nomeUsuario">
         <input
+          app-form-input
           [formField]="cadastroForm.nomeUsuario"
           type="text"
-          id="nome-usuario"
-          class="border border-on-page rounded-lg p-1 bg-input text-on-input"
           autocomplete="username"
           autocapitalize="none"
           autocorrect="off"
           spellcheck="false"
         />
-        @if (cadastroForm.nomeUsuario().touched() && cadastroForm.nomeUsuario().invalid()) {
-          @for (error of cadastroForm.nomeUsuario().errors(); track error.kind) {
-            <span class="text-error">{{ error.message }}</span>
-          }
-        }
-      </div>
+      </app-field-wrapper>
 
-      <div class="flex flex-col">
-        <label for="senha-usuario">Senha: </label>
+      <app-field-wrapper label="Senha:" [field]="cadastroForm.senha">
         <input
+          app-form-input
           [formField]="cadastroForm.senha"
           type="password"
-          id="senha-usuario"
-          class="border border-on-page rounded-lg p-1 bg-input text-on-input"
           autocomplete="new-password"
         />
-        @if (cadastroForm.senha().touched() && cadastroForm.senha().invalid()) {
-          @for (error of cadastroForm.senha().errors(); track error.kind) {
-            <span class="text-error">{{ error.message }}</span>
-          }
-        }
-      </div>
+      </app-field-wrapper>
 
-      <div class="flex flex-col">
-        <label for="confirmar-senha-usuario">Confirmar senha: </label>
+      <app-field-wrapper label="Confirmar senha:" [field]="cadastroForm.confirmarSenha">
         <input
+          app-form-input
           [formField]="cadastroForm.confirmarSenha"
           type="password"
-          id="confirmar-senha-usuario"
-          class="border border-on-page rounded-lg p-1 bg-input text-on-input"
           autocomplete="new-password"
         />
-        @if (cadastroForm.confirmarSenha().touched() && cadastroForm.confirmarSenha().invalid()) {
-          @for (error of cadastroForm.confirmarSenha().errors(); track error.kind) {
-            <span class="text-error">{{ error.message }}</span>
-          }
-        }
-      </div>
+      </app-field-wrapper>
 
       <button app-button type="submit" class="mt-5 lg:self-end">Criar conta</button>
 
