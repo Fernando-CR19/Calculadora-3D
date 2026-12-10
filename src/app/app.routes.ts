@@ -28,6 +28,10 @@ export const routes: Routes = [
         path: 'materiais',
         loadComponent: () => import('./features/material/material').then((m) => m.Material),
       },
+      {
+        path: 'filamentos',
+        loadComponent: () => import('./features/filamento/filamento').then((m) => m.Filamento),
+      },
     ],
   },
 ];
