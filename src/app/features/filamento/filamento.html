@@ -1,3 +1,45 @@
 <section class="m-2 p-2 flex-1">
-  <p>filamento works!</p>
+  <header class="flex justify-between items-center px-2 p-1">
+    <h1>Filamentos</h1>
+    <button type="button" app-button (click)="openCreateFilamentoModal()">Cadastrar</button>
+  </header>
+  @if (errorMessage()) {
+    <p role="alert" class="text-error text-left text-balance pl-2 my-5">
+      {{ errorMessage() }}
+    </p>
+    <button app-button type="button" class="ml-2" (click)="loadFilamentos()">
+      Tentar novamente
+    </button>
+  } @else {
+    <div class="bg-brand rounded-lg mt-3 p-2">
+      @if (filamentos().length) {
+        <ul class="space-y-2">
+          @for (filamento of filamentos(); track filamento.uuid) {
+            <li class="flex items-center justify-between bg-surface text-on-surface rounded p-1">
+              <span class="pl-1">{{ filamento.cor }}</span>
+              <div class="flex justify-between gap-1">
+                <button
+                  app-icon-button
+                  icon="matEditOutline"
+                  variant="surface"
+                  [aria-label]="'Editar ' + filamento.cor"
+                  (click)="openUpdateFilamentoModal(filamento)"
+                ></button>
+                <button
+                  app-icon-button
+                  icon="matDeleteOutline"
+                  variant="surface"
+                  [aria-label]="'Excluir ' + filamento.cor"
+                  class="text-error"
+                  (click)="openDeleteFilamentoModal(filamento)"
+                ></button>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="text-on-brand text-center lg:text-start">Nenhum filamento cadastrado.</p>
+      }
+    </div>
+  }
 </section>
