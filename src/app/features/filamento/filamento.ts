@@ -5,6 +5,7 @@ import { IconButton } from '../../shared/components/icon-button';
 import { Button } from '../../shared/components/button';
 import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/outline';
 import { provideIcons } from '@ng-icons/core';
+import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 
 @Component({
   imports: [IconButton, Button],
@@ -26,7 +27,17 @@ export class Filamento implements OnInit {
   }
 
   protected loadFilamentos(): void {
-    console.log('Carrega filamentos');
+    this.errorMessage.set('');
+    this.filamentoService.listFilamentos().subscribe({
+      next: (filamentos) => {
+        this.filamentos.set(filamentos);
+      },
+      error: (error) => {
+        this.errorMessage.set(
+          extractHttpErrorMessage(error, 'Erro inesperado ao carregar os filamentos.'),
+        );
+      },
+    });
   }
 
   protected openCreateFilamentoModal(): void {
