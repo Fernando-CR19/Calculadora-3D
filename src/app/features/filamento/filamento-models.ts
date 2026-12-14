@@ -12,3 +12,7 @@ export interface FilamentoResponseDto {
   precoKg: number;
   material: MaterialResponseDto;
 }
+
+export interface FilamentoComDescricao extends FilamentoResponseDto {
+  descricao: string;
+}

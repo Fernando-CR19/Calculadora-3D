@@ -14,22 +14,22 @@
     <div class="bg-brand rounded-lg mt-3 p-2">
       @if (filamentos().length) {
         <ul class="space-y-2">
-          @for (filamento of filamentos(); track filamento.uuid) {
+          @for (filamento of filamentosFormatados(); track filamento.uuid) {
             <li class="flex items-center justify-between bg-surface text-on-surface rounded p-1">
-              <span class="pl-1">{{ filamento.cor }}</span>
+              <span class="pl-1">{{ filamento.descricao }}</span>
               <div class="flex justify-between gap-1">
                 <button
                   app-icon-button
                   icon="matEditOutline"
                   variant="surface"
-                  [aria-label]="'Editar ' + filamento.cor"
+                  [aria-label]="'Editar ' + filamento.descricao"
                   (click)="openUpdateFilamentoModal(filamento)"
                 ></button>
                 <button
                   app-icon-button
                   icon="matDeleteOutline"
                   variant="surface"
-                  [aria-label]="'Excluir ' + filamento.cor"
+                  [aria-label]="'Excluir ' + filamento.descricao"
                   class="text-error"
                   (click)="openDeleteFilamentoModal(filamento)"
                 ></button>

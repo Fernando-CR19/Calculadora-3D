@@ -1,11 +1,14 @@
-import { Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, computed, OnInit, signal, WritableSignal } from '@angular/core';
 import { FilamentoService } from './filamento-service';
-import { FilamentoResponseDto } from './filamento-models';
+import { FilamentoComDescricao, FilamentoResponseDto } from './filamento-models';
 import { IconButton } from '../../shared/components/icon-button';
 import { Button } from '../../shared/components/button';
 import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/outline';
 import { provideIcons } from '@ng-icons/core';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
+import { Dialog } from '@angular/cdk/dialog';
+import { ConfirmModalData } from '../../shared/interfaces';
+import { ConfirmModal } from '../../shared/components/confirm-modal';
 
 @Component({
   imports: [IconButton, Button],
@@ -19,8 +22,17 @@ import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 export class Filamento implements OnInit {
   protected readonly filamentos = signal<FilamentoResponseDto[]>([]);
   protected readonly errorMessage: WritableSignal<string> = signal('');
+  protected readonly filamentosFormatados = computed<FilamentoComDescricao[]>(() =>
+    this.filamentos().map((filamento) => ({
+      ...filamento,
+      descricao: `${filamento.cor} - ${filamento.material.nome}`,
+    })),
+  );
 
-  constructor(private readonly filamentoService: FilamentoService) {}
+  constructor(
+    private readonly filamentoService: FilamentoService,
+    private readonly dialog: Dialog,
+  ) {}
 
   ngOnInit(): void {
     this.loadFilamentos();
@@ -44,11 +56,25 @@ export class Filamento implements OnInit {
     console.log('Cadastrar filamento');
   }
 
-  protected openUpdateFilamentoModal(filamento: FilamentoResponseDto): void {
+  protected openUpdateFilamentoModal(filamento: FilamentoComDescricao): void {
     console.log('Atualizar filamento');
   }
 
-  protected openDeleteFilamentoModal(filamento: FilamentoResponseDto): void {
-    console.log('Excluir filamento');
+  protected openDeleteFilamentoModal(filamento: FilamentoComDescricao): void {
+    const dialogRef = this.dialog.open<boolean, ConfirmModalData>(ConfirmModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Excluir filamento',
+      data: {
+        titulo: `Excluir: ${filamento.descricao}`,
+        mensagem: `Tem certeza que deseja excluir o filamento ${filamento.descricao}?`,
+        acaoConfirmar: () => this.filamentoService.deleteFilamento(filamento.uuid),
+      },
+    });
+
+    dialogRef.closed.subscribe((confirmado) => {
+      if (!confirmado) return;
+      this.loadFilamentos();
+    });
   }
 }
