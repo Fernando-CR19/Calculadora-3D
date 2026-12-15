@@ -16,3 +16,13 @@ export interface FilamentoResponseDto {
 export interface FilamentoComDescricao extends FilamentoResponseDto {
   descricao: string;
 }
+
+export interface FilamentoFormData {
+  filamento?: FilamentoComDescricao;
+}
+
+export interface FilamentoFormModel {
+  cor: string;
+  precoKg: number | null;
+  uuidMaterial: string;
+}

@@ -1,6 +1,6 @@
 import { Component, computed, OnInit, signal, WritableSignal } from '@angular/core';
 import { FilamentoService } from './filamento-service';
-import { FilamentoComDescricao, FilamentoResponseDto } from './filamento-models';
+import { FilamentoComDescricao, FilamentoFormData, FilamentoResponseDto } from './filamento-models';
 import { IconButton } from '../../shared/components/icon-button';
 import { Button } from '../../shared/components/button';
 import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/outline';
@@ -9,9 +9,11 @@ import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { Dialog } from '@angular/cdk/dialog';
 import { ConfirmModalData } from '../../shared/interfaces';
 import { ConfirmModal } from '../../shared/components/confirm-modal';
+import { FilamentoFormModal } from './filamento-form-modal/filamento-form-modal';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
-  imports: [IconButton, Button],
+  imports: [IconButton, Button, CurrencyPipe],
   selector: 'app-filamento',
   templateUrl: './filamento.html',
   providers: [provideIcons({ matEditOutline, matDeleteOutline })],
@@ -53,11 +55,35 @@ export class Filamento implements OnInit {
   }
 
   protected openCreateFilamentoModal(): void {
-    console.log('Cadastrar filamento');
+    const dialogRef = this.dialog.open<FilamentoResponseDto>(FilamentoFormModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Novo filamento',
+    });
+
+    dialogRef.closed.subscribe((filamentoCriado) => {
+      if (!filamentoCriado) return;
+      this.loadFilamentos();
+    });
   }
 
   protected openUpdateFilamentoModal(filamento: FilamentoComDescricao): void {
-    console.log('Atualizar filamento');
+    const dialogRef = this.dialog.open<FilamentoResponseDto, FilamentoFormData>(
+      FilamentoFormModal,
+      {
+        width: '400px',
+        maxWidth: '90vw',
+        ariaLabel: `Editar ${filamento.descricao}`,
+        data: {
+          filamento,
+        },
+      },
+    );
+
+    dialogRef.closed.subscribe((filamentoAtualizado) => {
+      if (!filamentoAtualizado) return;
+      this.loadFilamentos();
+    });
   }
 
   protected openDeleteFilamentoModal(filamento: FilamentoComDescricao): void {

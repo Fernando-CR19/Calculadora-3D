@@ -16,7 +16,9 @@
         <ul class="space-y-2">
           @for (filamento of filamentosFormatados(); track filamento.uuid) {
             <li class="flex items-center justify-between bg-surface text-on-surface rounded p-1">
-              <span class="pl-1">{{ filamento.descricao }}</span>
+              <span class="pl-1"
+                >{{ filamento.descricao }} - {{ filamento.precoKg | currency }}/kg</span
+              >
               <div class="flex justify-between gap-1">
                 <button
                   app-icon-button

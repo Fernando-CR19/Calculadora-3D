@@ -1,0 +1,45 @@
+<form (submit)="salvar($event)">
+  <app-modal [title]="modalTitle" (closed)="cancelar()">
+    <app-field-wrapper label="Cor:" [field]="filamentoForm.cor">
+      <input
+        app-form-input
+        type="text"
+        [formField]="filamentoForm.cor"
+        placeholder="Digite a cor do filamento"
+      />
+    </app-field-wrapper>
+
+    <app-field-wrapper label="Preço do Kg:" [field]="filamentoForm.precoKg">
+      <input
+        app-form-input
+        type="number"
+        [formField]="filamentoForm.precoKg"
+        step="0.01"
+        placeholder="Digite o preço do Kg do filamento"
+      />
+    </app-field-wrapper>
+
+    <app-field-wrapper label="Material:" [field]="filamentoForm.uuidMaterial">
+      <select app-form-input [formField]="filamentoForm.uuidMaterial">
+        <option disabled value="">Selecione um material...</option>
+        @for (material of materiais(); track material.uuid) {
+          <option [value]="material.uuid">{{ material.nome }}</option>
+        }
+      </select>
+    </app-field-wrapper>
+
+    <ng-container modal-actions>
+      <button app-button type="button" class="px-2 py-1" (click)="cancelar()">Cancelar</button>
+
+      <button app-button type="submit" class="px-2 py-1" [disabled]="isSaving()">
+        {{ isSaving() ? 'Salvando...' : buttonLabel }}
+      </button>
+    </ng-container>
+
+    @if (errorMessage()) {
+      <span role="alert" class="text-error text-center text-balance">
+        {{ errorMessage() }}
+      </span>
+    }
+  </app-modal>
+</form>
