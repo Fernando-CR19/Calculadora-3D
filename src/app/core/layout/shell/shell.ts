@@ -12,6 +12,7 @@ import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { AuthService } from '../../services/auth-service';
 import { IconButton } from '../../../shared/components/icon-button';
 import { ThemeService } from '../../services/theme-service';
+import { MenuItem } from './shell-models';
 
 @Component({
   imports: [
@@ -40,6 +41,11 @@ import { ThemeService } from '../../services/theme-service';
   },
 })
 export class Shell {
+  protected readonly telas: MenuItem[] = [
+    { nome: 'Orçamento', exact: true, path: '/app' },
+    { nome: 'Materiais', path: '/app/materiais' },
+    { nome: 'Filamentos', path: '/app/filamentos' },
+  ];
   protected readonly isMenuOpen = signal(false);
   private readonly menuButton = viewChild('menuButton', {
     read: ElementRef<HTMLButtonElement>,
