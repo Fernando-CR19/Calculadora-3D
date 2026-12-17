@@ -1,22 +1,20 @@
 import { Component, computed, OnInit, signal, WritableSignal } from '@angular/core';
 import { FilamentoService } from './filamento-service';
 import { FilamentoComDescricao, FilamentoFormData, FilamentoResponseDto } from './filamento-models';
-import { IconButton } from '../../shared/components/icon-button';
 import { Button } from '../../shared/components/button';
-import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/outline';
-import { provideIcons } from '@ng-icons/core';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { Dialog } from '@angular/cdk/dialog';
 import { ConfirmModalData } from '../../shared/interfaces';
 import { ConfirmModal } from '../../shared/components/confirm-modal';
 import { FilamentoFormModal } from './filamento-form-modal/filamento-form-modal';
 import { CurrencyPipe } from '@angular/common';
+import { ListItem } from '../../shared/components/list-item';
+import { ListContainer } from '../../shared/components/list-container';
 
 @Component({
-  imports: [IconButton, Button, CurrencyPipe],
+  imports: [Button, ListContainer, ListItem, CurrencyPipe],
   selector: 'app-filamento',
   templateUrl: './filamento.html',
-  providers: [provideIcons({ matEditOutline, matDeleteOutline })],
   host: {
     class: 'flex flex-col flex-1',
   },

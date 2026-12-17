@@ -1,7 +1,4 @@
 import { Component, OnInit, signal, WritableSignal } from '@angular/core';
-import { IconButton } from '../../shared/components/icon-button';
-import { provideIcons } from '@ng-icons/core';
-import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/outline';
 import { MaterialService } from './material-service';
 import { MaterialResponseDto, MaterialFormData } from './material-models';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
@@ -10,12 +7,13 @@ import { MaterialFormModal } from './material-form-modal/material-form-modal';
 import { ConfirmModal } from '../../shared/components/confirm-modal';
 import { ConfirmModalData } from '../../shared/interfaces';
 import { Button } from '../../shared/components/button';
+import { ListItem } from '../../shared/components/list-item';
+import { ListContainer } from '../../shared/components/list-container';
 
 @Component({
-  imports: [IconButton, Button],
+  imports: [Button, ListContainer, ListItem],
   selector: 'app-material',
   templateUrl: './material.html',
-  providers: [provideIcons({ matEditOutline, matDeleteOutline })],
   host: {
     class: 'flex flex-col flex-1',
   },
