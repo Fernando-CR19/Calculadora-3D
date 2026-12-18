@@ -5,6 +5,7 @@ import { ListItem } from '../../shared/components/list-item';
 import { ImpressoraResponseDto } from './impressora-models';
 import { ImpressoraService } from './impressora-service';
 import { Dialog } from '@angular/cdk/dialog';
+import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 
 @Component({
   imports: [Button, ListContainer, ListItem],
@@ -28,7 +29,17 @@ export class Impressora implements OnInit {
   }
 
   protected loadImpressoras(): void {
-    console.log('Listar impressoras');
+    this.errorMessage.set('');
+    this.impressoraService.listImpressoras().subscribe({
+      next: (impressoras) => {
+        this.impressoras.set(impressoras);
+      },
+      error: (error) => {
+        this.errorMessage.set(
+          extractHttpErrorMessage(error, 'Erro inesperado ao carregar as impressoras'),
+        );
+      },
+    });
   }
 
   protected openCreateImpressoraModal(): void {
