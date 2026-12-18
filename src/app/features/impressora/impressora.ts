@@ -6,6 +6,8 @@ import { ImpressoraResponseDto } from './impressora-models';
 import { ImpressoraService } from './impressora-service';
 import { Dialog } from '@angular/cdk/dialog';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
+import { ConfirmModalData } from '../../shared/interfaces';
+import { ConfirmModal } from '../../shared/components/confirm-modal';
 
 @Component({
   imports: [Button, ListContainer, ListItem],
@@ -51,6 +53,20 @@ export class Impressora implements OnInit {
   }
 
   protected openDeleteImpressoraModal(impressora: ImpressoraResponseDto): void {
-    console.log('Excluir impressora');
+    const dialogRef = this.dialog.open<boolean, ConfirmModalData>(ConfirmModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Excluir impressora',
+      data: {
+        titulo: `Excluir: ${impressora.nome}`,
+        mensagem: `Tem certeza que deseja excluir a impressora: ${impressora.nome}?`,
+        acaoConfirmar: () => this.impressoraService.deleteImpressora(impressora.uuid),
+      },
+    });
+
+    dialogRef.closed.subscribe((confirmado) => {
+      if (!confirmado) return;
+      this.loadImpressoras();
+    });
   }
 }
