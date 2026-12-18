@@ -32,6 +32,10 @@ export const routes: Routes = [
         path: 'filamentos',
         loadComponent: () => import('./features/filamento/filamento').then((m) => m.Filamento),
       },
+      {
+        path: 'impressoras',
+        loadComponent: () => import('./features/impressora/impressora').then((m) => m.Impressora),
+      },
     ],
   },
 ];
