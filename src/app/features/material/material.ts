@@ -62,7 +62,7 @@ export class Material implements OnInit {
     const dialogRef = this.dialog.open<MaterialResponseDto, MaterialFormData>(MaterialFormModal, {
       width: '400px',
       maxWidth: '90vw',
-      ariaLabel: 'Editar material',
+      ariaLabel: `Editar ${material.nome}`,
       data: {
         material,
       },

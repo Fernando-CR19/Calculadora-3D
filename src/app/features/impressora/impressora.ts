@@ -2,12 +2,13 @@ import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { Button } from '../../shared/components/button';
 import { ListContainer } from '../../shared/components/list-container';
 import { ListItem } from '../../shared/components/list-item';
-import { ImpressoraResponseDto } from './impressora-models';
+import { ImpressoraFormData, ImpressoraResponseDto } from './impressora-models';
 import { ImpressoraService } from './impressora-service';
 import { Dialog } from '@angular/cdk/dialog';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { ConfirmModalData } from '../../shared/interfaces';
 import { ConfirmModal } from '../../shared/components/confirm-modal';
+import { ImpressoraFormModal } from './impressora-form-modal/impressora-form-modal';
 
 @Component({
   imports: [Button, ListContainer, ListItem],
@@ -45,11 +46,35 @@ export class Impressora implements OnInit {
   }
 
   protected openCreateImpressoraModal(): void {
-    console.log('Cadastrar impressora');
+    const dialogRef = this.dialog.open<ImpressoraResponseDto>(ImpressoraFormModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Nova impressora',
+    });
+
+    dialogRef.closed.subscribe((impressoraCriada) => {
+      if (!impressoraCriada) return;
+      this.loadImpressoras();
+    });
   }
 
   protected openUpdateImpressoraModal(impressora: ImpressoraResponseDto): void {
-    console.log('Editar impressora');
+    const dialogRef = this.dialog.open<ImpressoraResponseDto, ImpressoraFormData>(
+      ImpressoraFormModal,
+      {
+        width: '400px',
+        maxWidth: '90vw',
+        ariaLabel: `Editar ${impressora.nome}`,
+        data: {
+          impressora,
+        },
+      },
+    );
+
+    dialogRef.closed.subscribe((impressoraAtualizada) => {
+      if (!impressoraAtualizada) return;
+      this.loadImpressoras();
+    });
   }
 
   protected openDeleteImpressoraModal(impressora: ImpressoraResponseDto): void {

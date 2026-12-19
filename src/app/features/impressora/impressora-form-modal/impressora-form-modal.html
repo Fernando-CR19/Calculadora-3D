@@ -1,0 +1,58 @@
+<form (submit)="salvar($event)">
+  <app-modal [title]="modalTitle" (closed)="cancelar()">
+    <app-field-wrapper label="Nome:" [field]="impressoraForm.nome">
+      <input
+        app-form-input
+        type="text"
+        [formField]="impressoraForm.nome"
+        placeholder="Digite o nome da impressora"
+      />
+    </app-field-wrapper>
+
+    <app-field-wrapper label="Custo de aquisição (R$):" [field]="impressoraForm.custoAquisicao">
+      <input
+        app-form-input
+        type="number"
+        [formField]="impressoraForm.custoAquisicao"
+        step="0.01"
+        placeholder="Ex.: 3959,00"
+      />
+    </app-field-wrapper>
+
+    <app-field-wrapper label="Vida útil em horas:" [field]="impressoraForm.vidaUtilHoras">
+      <input
+        app-form-input
+        type="number"
+        [formField]="impressoraForm.vidaUtilHoras"
+        step="1"
+        placeholder="Digite a vida útil da impressora"
+      />
+    </app-field-wrapper>
+
+    <app-field-wrapper
+      label="Potência média do AMS (W):"
+      [field]="impressoraForm.potenciaMediaAmsW"
+    >
+      <input
+        app-form-input
+        type="number"
+        [formField]="impressoraForm.potenciaMediaAmsW"
+        step="0.01"
+        placeholder="Digite a potência média do AMS"
+      />
+    </app-field-wrapper>
+
+    <ng-container modal-actions>
+      <button app-button type="button" class="px-2 py-1" (click)="cancelar()">Cancelar</button>
+
+      <button app-button type="submit" class="px-2 py-1" [disabled]="isSaving()">
+        {{ isSaving() ? 'Salvando...' : buttonLabel }}
+      </button>
+    </ng-container>
+    @if (errorMessage()) {
+      <span role="alert" class="text-error text-center text-balance">
+        {{ errorMessage() }}
+      </span>
+    }
+  </app-modal>
+</form>

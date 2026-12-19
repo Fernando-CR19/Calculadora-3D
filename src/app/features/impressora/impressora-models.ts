@@ -13,3 +13,14 @@ export interface ImpressoraResponseDto {
   potenciaMediaAmsW: number;
   depreciacaoPorHora: number;
 }
+
+export interface ImpressoraFormData {
+  impressora?: ImpressoraResponseDto;
+}
+
+export interface ImpressoraFormModel {
+  nome: string;
+  custoAquisicao: number | null;
+  vidaUtilHoras: number | null;
+  potenciaMediaAmsW: number | null;
+}

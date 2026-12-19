@@ -10,6 +10,7 @@ import { FilamentoService } from '../filamento-service';
 import { extractHttpErrorMessage } from '../../../core/utils/http-error-util';
 import { MaterialService } from '../../material/material-service';
 import { MaterialResponseDto } from '../../material/material-models';
+import { isValidNumber } from '../../../core/utils/number-util';
 
 @Component({
   selector: 'app-filamento-form-modal',
@@ -20,8 +21,8 @@ export class FilamentoFormModal implements OnInit {
   protected readonly errorMessage: WritableSignal<string> = signal('');
   protected readonly isSaving = signal(false);
   protected readonly data = inject<FilamentoFormData | null>(DIALOG_DATA, { optional: true });
-  protected readonly isUpdateMode: boolean = !!this.data?.filamento;
-  protected readonly materiais = signal<MaterialResponseDto[]>([]);
+  private readonly isUpdateMode: boolean = !!this.data?.filamento;
+  private readonly materiais = signal<MaterialResponseDto[]>([]);
 
   protected readonly modalTitle: string = this.isUpdateMode
     ? `Editar: ${this.data?.filamento?.descricao ?? ''}`
@@ -79,7 +80,7 @@ export class FilamentoFormModal implements OnInit {
     await submit(this.filamentoForm, async (form) => {
       const { cor, precoKg, uuidMaterial } = form().value();
 
-      if (typeof precoKg !== 'number' || Number.isNaN(precoKg)) {
+      if (!isValidNumber(precoKg)) {
         this.errorMessage.set('O preço do filamento deve ser um número válido.');
         return;
       }

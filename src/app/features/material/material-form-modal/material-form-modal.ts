@@ -17,8 +17,8 @@ import { FormInput } from '../../../shared/directives/form-input';
 export class MaterialFormModal {
   protected readonly errorMessage: WritableSignal<string> = signal('');
   protected readonly isSaving = signal(false);
-  protected readonly data = inject<MaterialFormData | null>(DIALOG_DATA, { optional: true });
-  protected readonly isUpdateMode: boolean = !!this.data?.material;
+  private readonly data = inject<MaterialFormData | null>(DIALOG_DATA, { optional: true });
+  private readonly isUpdateMode: boolean = !!this.data?.material;
 
   protected readonly modalTitle: string = this.isUpdateMode
     ? `Editar: ${this.data?.material?.nome ?? ''}`
