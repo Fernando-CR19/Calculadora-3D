@@ -9,11 +9,17 @@ import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { ConfirmModalData } from '../../shared/interfaces';
 import { ConfirmModal } from '../../shared/components/confirm-modal';
 import { ImpressoraFormModal } from './impressora-form-modal/impressora-form-modal';
+import { IconButton } from '../../shared/components/icon-button';
+import { provideIcons } from '@ng-icons/core';
+import { matBoltOutline } from '@ng-icons/material-symbols/outline';
+import { PotenciaImpressoraModal } from './potencia-impressora/potencia-impressora-modal';
+import { PotenciaImpressoraModalData } from './potencia-impressora/potencia-impressora-models';
 
 @Component({
-  imports: [Button, ListContainer, ListItem],
+  imports: [Button, ListContainer, ListItem, IconButton],
   selector: 'app-impressora',
   templateUrl: './impressora.html',
+  providers: [provideIcons({ matBoltOutline })],
   host: {
     class: 'flex flex-col flex-1',
   },
@@ -58,6 +64,17 @@ export class Impressora implements OnInit {
     });
   }
 
+  protected openPotenciaImpressoraModal(impressora: ImpressoraResponseDto): void {
+    this.dialog.open<unknown, PotenciaImpressoraModalData>(PotenciaImpressoraModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: `Potências: ${impressora.nome}`,
+      data: {
+        impressora,
+      },
+    });
+  }
+
   protected openUpdateImpressoraModal(impressora: ImpressoraResponseDto): void {
     const dialogRef = this.dialog.open<ImpressoraResponseDto, ImpressoraFormData>(
       ImpressoraFormModal,
@@ -81,7 +98,7 @@ export class Impressora implements OnInit {
     const dialogRef = this.dialog.open<boolean, ConfirmModalData>(ConfirmModal, {
       width: '400px',
       maxWidth: '90vw',
-      ariaLabel: 'Excluir impressora',
+      ariaLabel: `Excluir ${impressora.nome}`,
       data: {
         titulo: `Excluir: ${impressora.nome}`,
         mensagem: `Tem certeza que deseja excluir a impressora: ${impressora.nome}?`,

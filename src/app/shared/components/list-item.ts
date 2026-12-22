@@ -12,6 +12,7 @@ import { matDeleteOutline, matEditOutline } from '@ng-icons/material-symbols/out
       <ng-content></ng-content>
     </span>
     <div class="flex justify-between gap-1">
+      <ng-content select="[extra-action]"></ng-content>
       <button
         app-icon-button
         icon="matEditOutline"

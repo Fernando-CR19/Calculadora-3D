@@ -24,6 +24,15 @@
           (excluir)="openDeleteImpressoraModal(impressora)"
         >
           {{ impressora.nome }}
+
+          <button
+            extra-action
+            app-icon-button
+            icon="matBoltOutline"
+            variant="surface"
+            [aria-label]="'Definir potência da impressora: ' + impressora.nome"
+            (click)="openPotenciaImpressoraModal(impressora)"
+          ></button>
         </li>
       }
     </app-list-container>
