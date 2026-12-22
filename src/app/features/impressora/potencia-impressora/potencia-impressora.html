@@ -1,0 +1,29 @@
+<section class="m-2 p-2 flex-1">
+  <header class="flex justify-between items-center px-2 p-1">
+    <h1>{{ pageTitle }}</h1>
+    <button type="button" app-button (click)="openCreatePotenciaImpressoraModal()">
+      Cadastrar
+    </button>
+  </header>
+
+  @if (errorMessage()) {
+    <p role="alert" class="text-error text-left text-balance pl-2 my-5">
+      {{ errorMessage() }}
+    </p>
+    <button app-button type="button" class="ml-2" (click)="loadPotencias()">
+      Tentar novamente
+    </button>
+  } @else {
+    <app-list-container
+      class="mt-3"
+      [vazia]="!potencias().length"
+      mensagemVazia="Nenhuma potência cadastrada."
+    >
+      @for (potencia of potencias(); track potencia.material.uuid) {
+        <li app-list-item [descricao]="potencia.material.nome">
+          {{ potencia.material.nome }} - {{ potencia.potenciaMediaW }}W
+        </li>
+      }
+    </app-list-container>
+  }
+</section>

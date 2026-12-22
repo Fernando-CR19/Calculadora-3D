@@ -36,6 +36,13 @@ export const routes: Routes = [
         path: 'impressoras',
         loadComponent: () => import('./features/impressora/impressora').then((m) => m.Impressora),
       },
+      {
+        path: 'impressoras/:uuidImpressora/potencias',
+        loadComponent: () =>
+          import('./features/impressora/potencia-impressora/potencia-impressora').then(
+            (m) => m.PotenciaImpressora,
+          ),
+      },
     ],
   },
 ];

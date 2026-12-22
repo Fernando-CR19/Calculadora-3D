@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PotenciaImpressoraModal } from './potencia-impressora-modal';
+import { PotenciaImpressora } from './potencia-impressora';
 
-describe('PotenciaImpressoraModal', () => {
-  let component: PotenciaImpressoraModal;
-  let fixture: ComponentFixture<PotenciaImpressoraModal>;
+describe('PotenciaImpressora', () => {
+  let component: PotenciaImpressora;
+  let fixture: ComponentFixture<PotenciaImpressora>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PotenciaImpressoraModal],
+      imports: [PotenciaImpressora],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PotenciaImpressoraModal);
+    fixture = TestBed.createComponent(PotenciaImpressora);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

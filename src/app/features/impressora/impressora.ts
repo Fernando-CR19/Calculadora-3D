@@ -12,8 +12,7 @@ import { ImpressoraFormModal } from './impressora-form-modal/impressora-form-mod
 import { IconButton } from '../../shared/components/icon-button';
 import { provideIcons } from '@ng-icons/core';
 import { matBoltOutline } from '@ng-icons/material-symbols/outline';
-import { PotenciaImpressoraModal } from './potencia-impressora/potencia-impressora-modal';
-import { PotenciaImpressoraModalData } from './potencia-impressora/potencia-impressora-models';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [Button, ListContainer, ListItem, IconButton],
@@ -31,6 +30,7 @@ export class Impressora implements OnInit {
   constructor(
     private readonly impressoraService: ImpressoraService,
     private readonly dialog: Dialog,
+    private readonly router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -64,14 +64,9 @@ export class Impressora implements OnInit {
     });
   }
 
-  protected openPotenciaImpressoraModal(impressora: ImpressoraResponseDto): void {
-    this.dialog.open<unknown, PotenciaImpressoraModalData>(PotenciaImpressoraModal, {
-      width: '400px',
-      maxWidth: '90vw',
-      ariaLabel: `Potências: ${impressora.nome}`,
-      data: {
-        impressora,
-      },
+  protected goToPotencias(impressora: ImpressoraResponseDto): void {
+    this.router.navigate(['app/impressoras', impressora.uuid, 'potencias'], {
+      state: { nomeImpressora: impressora.nome },
     });
   }
 
