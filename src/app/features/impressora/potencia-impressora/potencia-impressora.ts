@@ -5,13 +5,16 @@ import { extractHttpErrorMessage } from '../../../core/utils/http-error-util';
 import { Button } from '../../../shared/components/button';
 import { ListContainer } from '../../../shared/components/list-container';
 import { ListItem } from '../../../shared/components/list-item';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Location } from '@angular/common';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { matArrowBackOutline } from '@ng-icons/material-symbols/outline';
 
 @Component({
-  imports: [Button, ListContainer, ListItem],
+  imports: [Button, ListContainer, ListItem, RouterLink, NgIcon],
   selector: 'app-potencia-impressora',
   templateUrl: './potencia-impressora.html',
+  providers: [provideIcons({ matArrowBackOutline })],
   host: {
     class: 'flex flex-col flex-1',
   },

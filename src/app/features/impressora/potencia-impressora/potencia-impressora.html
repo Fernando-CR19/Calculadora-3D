@@ -1,6 +1,14 @@
 <section class="m-2 p-2 flex-1">
+  <a
+    class="inline-flex items-center gap-1 px-2 p-1 text-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-page focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+    routerLink="/app/impressoras"
+    aria-label="Voltar para impressoras"
+  >
+    <ng-icon name="matArrowBackOutline" aria-hidden="true" size="1.35em" /> Impressoras
+  </a>
+
   <header class="flex justify-between items-center px-2 p-1">
-    <h1>{{ pageTitle }}</h1>
+    <h1 class="text-balance">{{ pageTitle }}</h1>
     <button type="button" app-button (click)="openCreatePotenciaImpressoraModal()">
       Cadastrar
     </button>
