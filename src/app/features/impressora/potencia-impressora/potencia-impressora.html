@@ -28,7 +28,11 @@
       mensagemVazia="Nenhuma potência cadastrada."
     >
       @for (potencia of potencias(); track potencia.material.uuid) {
-        <li app-list-item [descricao]="potencia.material.nome">
+        <li
+          app-list-item
+          [descricao]="potencia.material.nome"
+          (excluir)="openDeletePotenciaImpressoraModal(potencia)"
+        >
           {{ potencia.material.nome }} - {{ potencia.potenciaMediaW }}W
         </li>
       }

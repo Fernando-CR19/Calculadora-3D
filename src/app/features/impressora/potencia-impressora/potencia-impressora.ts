@@ -9,6 +9,9 @@ import { Router, RouterLink } from '@angular/router';
 import { Location } from '@angular/common';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { matArrowBackOutline } from '@ng-icons/material-symbols/outline';
+import { Dialog } from '@angular/cdk/dialog';
+import { ConfirmModalData } from '../../../shared/interfaces';
+import { ConfirmModal } from '../../../shared/components/confirm-modal';
 
 @Component({
   imports: [Button, ListContainer, ListItem, RouterLink, NgIcon],
@@ -29,6 +32,7 @@ export class PotenciaImpressora implements OnInit {
     private readonly potenciaImpressoraService: PotenciaImpressoraService,
     private readonly router: Router,
     private readonly location: Location,
+    private readonly dialog: Dialog,
   ) {
     const nomeImpressora =
       this.extractNomeImpressora(this.router.currentNavigation()?.extras.state) ||
@@ -58,6 +62,30 @@ export class PotenciaImpressora implements OnInit {
   }
 
   protected openCreatePotenciaImpressoraModal(): void {}
+
+  protected openDeletePotenciaImpressoraModal(potencia: PotenciaImpressoraResponseDto): void {
+    const uuidImpressora = this.uuidImpressora();
+
+    const dialogRef = this.dialog.open<boolean, ConfirmModalData>(ConfirmModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: `Excluir a potência do material: ${potencia.material.nome}`,
+      data: {
+        titulo: `Excluir potência: ${potencia.material.nome}`,
+        mensagem: `Tem certeza que deseja excluir a potência do material: ${potencia.material.nome}?`,
+        acaoConfirmar: () =>
+          this.potenciaImpressoraService.deletePotenciaImpressora(
+            uuidImpressora,
+            potencia.material.uuid,
+          ),
+      },
+    });
+
+    dialogRef.closed.subscribe((confirmado) => {
+      if (!confirmado) return;
+      this.loadPotencias();
+    });
+  }
 
   private extractNomeImpressora(state: unknown): string {
     if (
