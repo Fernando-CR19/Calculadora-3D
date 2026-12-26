@@ -31,6 +31,7 @@
         <li
           app-list-item
           [descricao]="potencia.material.nome"
+          (editar)="openUpdatePotenciaImpressoraModal(potencia)"
           (excluir)="openDeletePotenciaImpressoraModal(potencia)"
         >
           {{ potencia.material.nome }} - {{ potencia.potenciaMediaW }}W

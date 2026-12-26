@@ -13,3 +13,13 @@ export interface PotenciaImpressoraResponseDto {
 export interface UpdatePotenciaImpressoraDto {
   potenciaMediaW: number;
 }
+
+export interface PotenciaImpressoraFormModel {
+  uuidMaterial: string;
+  potenciaMediaW: number | null;
+}
+
+export interface PotenciaImpressoraFormData {
+  uuidImpressora: string;
+  potencia?: PotenciaImpressoraResponseDto;
+}

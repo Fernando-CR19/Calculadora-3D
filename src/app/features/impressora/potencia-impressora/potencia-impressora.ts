@@ -1,5 +1,8 @@
 import { Component, input, OnInit, signal, WritableSignal } from '@angular/core';
-import { PotenciaImpressoraResponseDto } from './potencia-impressora-models';
+import {
+  PotenciaImpressoraFormData,
+  PotenciaImpressoraResponseDto,
+} from './potencia-impressora-models';
 import { PotenciaImpressoraService } from './potencia-impressora-service';
 import { extractHttpErrorMessage } from '../../../core/utils/http-error-util';
 import { Button } from '../../../shared/components/button';
@@ -12,6 +15,7 @@ import { matArrowBackOutline } from '@ng-icons/material-symbols/outline';
 import { Dialog } from '@angular/cdk/dialog';
 import { ConfirmModalData } from '../../../shared/interfaces';
 import { ConfirmModal } from '../../../shared/components/confirm-modal';
+import { PotenciaImpressoraFormModal } from './potencia-impressora-form-modal/potencia-impressora-form-modal';
 
 @Component({
   imports: [Button, ListContainer, ListItem, RouterLink, NgIcon],
@@ -61,7 +65,48 @@ export class PotenciaImpressora implements OnInit {
     });
   }
 
-  protected openCreatePotenciaImpressoraModal(): void {}
+  protected openCreatePotenciaImpressoraModal(): void {
+    const uuidImpressora = this.uuidImpressora();
+
+    const dialogRef = this.dialog.open<PotenciaImpressoraResponseDto, PotenciaImpressoraFormData>(
+      PotenciaImpressoraFormModal,
+      {
+        width: '400px',
+        maxWidth: '90vw',
+        ariaLabel: 'Nova potência',
+        data: {
+          uuidImpressora,
+        },
+      },
+    );
+
+    dialogRef.closed.subscribe((potenciaCriada) => {
+      if (!potenciaCriada) return;
+      this.loadPotencias();
+    });
+  }
+
+  protected openUpdatePotenciaImpressoraModal(potencia: PotenciaImpressoraResponseDto): void {
+    const uuidImpressora = this.uuidImpressora();
+
+    const dialogRef = this.dialog.open<PotenciaImpressoraResponseDto, PotenciaImpressoraFormData>(
+      PotenciaImpressoraFormModal,
+      {
+        width: '400px',
+        maxWidth: '90vw',
+        ariaLabel: 'Editar potência',
+        data: {
+          uuidImpressora,
+          potencia
+        },
+      },
+    );
+
+    dialogRef.closed.subscribe((potenciaAtualizada) => {
+      if (!potenciaAtualizada) return;
+      this.loadPotencias();
+    });
+  }
 
   protected openDeletePotenciaImpressoraModal(potencia: PotenciaImpressoraResponseDto): void {
     const uuidImpressora = this.uuidImpressora();

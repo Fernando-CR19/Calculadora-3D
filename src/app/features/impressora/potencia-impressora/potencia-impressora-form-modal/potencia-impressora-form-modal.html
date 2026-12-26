@@ -1,0 +1,40 @@
+<form (submit)="salvar($event)">
+  <app-modal [title]="modalTitle" (closed)="cancelar()">
+    @if (!isUpdateMode) {
+      <app-field-wrapper label="Material:" [field]="potenciaImpressoraForm.uuidMaterial">
+        <select app-form-input [formField]="potenciaImpressoraForm.uuidMaterial">
+          <option disabled value="">Selecione um material...</option>
+          @for (material of materiais(); track material.uuid) {
+            <option [value]="material.uuid">{{ material.nome }}</option>
+          }
+        </select>
+      </app-field-wrapper>
+    }
+
+    <app-field-wrapper
+      label="Potência média (W):"
+      [field]="potenciaImpressoraForm.potenciaMediaW"
+    >
+      <input
+        app-form-input
+        type="number"
+        [formField]="potenciaImpressoraForm.potenciaMediaW"
+        step="0.01"
+        placeholder="Ex.: 75"
+      />
+    </app-field-wrapper>
+
+    <ng-container modal-actions>
+      <button app-button type="button" class="px-2 py-1" (click)="cancelar()">Cancelar</button>
+
+      <button app-button type="submit" class="px-2 py-1" [disabled]="isSaving()">
+        {{ isSaving() ? 'Salvando...' : buttonLabel }}
+      </button>
+    </ng-container>
+    @if (errorMessage()) {
+      <span role="alert" class="text-error text-center text-balance">
+        {{ errorMessage() }}
+      </span>
+    }
+  </app-modal>
+</form>
