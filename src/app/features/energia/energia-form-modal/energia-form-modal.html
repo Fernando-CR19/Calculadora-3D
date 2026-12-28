@@ -1,0 +1,45 @@
+<form (submit)="salvar($event)">
+  <app-modal [title]="modalTitle" (closed)="cancelar()">
+    <app-field-wrapper label="Valor da fatura (R$):" [field]="energiaForm.valorFatura">
+      <input
+        app-form-input
+        type="number"
+        [formField]="energiaForm.valorFatura"
+        step="0.01"
+        placeholder="Digite o valor da fatura do mês"
+      />
+    </app-field-wrapper>
+
+    <app-field-wrapper label="Consumo de kWh:" [field]="energiaForm.consumoKwh">
+      <input
+        app-form-input
+        type="number"
+        [formField]="energiaForm.consumoKwh"
+        step="1"
+        placeholder="Digite o consumo de kWh do mês"
+      />
+    </app-field-wrapper>
+
+    <ng-container modal-actions>
+      <button
+        app-button
+        type="button"
+        class="px-2 py-1"
+        [disabled]="isSaving()"
+        (click)="cancelar()"
+      >
+        Cancelar
+      </button>
+
+      <button app-button type="submit" class="px-2 py-1" [disabled]="isSaving()">
+        {{ isSaving() ? 'Salvando...' : buttonLabel }}
+      </button>
+    </ng-container>
+
+    @if (errorMessage()) {
+      <span role="alert" class="text-error text-center text-balance">
+        {{ errorMessage() }}
+      </span>
+    }
+  </app-modal>
+</form>

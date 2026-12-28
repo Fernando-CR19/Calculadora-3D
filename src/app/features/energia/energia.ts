@@ -1,9 +1,11 @@
 import { Component, OnInit, WritableSignal, signal } from '@angular/core';
 import { EnergiaService } from './energia-service';
-import { EnergiaResponseDto } from './energia-models';
+import { EnergiaFormData, EnergiaResponseDto } from './energia-models';
 import { extractHttpErrorMessage } from '../../core/utils/http-error-util';
 import { Button } from '../../shared/components/button';
 import { DatePipe, CurrencyPipe } from '@angular/common';
+import { Dialog } from '@angular/cdk/dialog';
+import { EnergiaFormModal } from './energia-form-modal/energia-form-modal';
 
 @Component({
   imports: [Button, DatePipe, CurrencyPipe],
@@ -18,7 +20,10 @@ export class Energia implements OnInit {
   protected readonly energia = signal<EnergiaResponseDto | null>(null);
   protected readonly isLoading = signal(true);
 
-  constructor(private readonly energiaService: EnergiaService) {}
+  constructor(
+    private readonly energiaService: EnergiaService,
+    private readonly dialog: Dialog,
+  ) {}
 
   ngOnInit(): void {
     this.loadEnergia();
@@ -42,7 +47,36 @@ export class Energia implements OnInit {
     });
   }
 
-  protected openCreateEnergiaModal(): void {}
+  protected openCreateEnergiaModal(): void {
+    const dialogRef = this.dialog.open<EnergiaResponseDto>(EnergiaFormModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Cadastrar fatura de energia',
+    });
 
-  protected openUpdateEnergiaModal(): void {}
+    dialogRef.closed.subscribe((energiaCriada) => {
+      if (!energiaCriada) return;
+      this.energia.set(energiaCriada);
+    });
+  }
+
+  protected openUpdateEnergiaModal(): void {
+    const energia = this.energia();
+
+    if (!energia) return;
+
+    const dialogRef = this.dialog.open<EnergiaResponseDto, EnergiaFormData>(EnergiaFormModal, {
+      width: '400px',
+      maxWidth: '90vw',
+      ariaLabel: 'Editar fatura de energia',
+      data: {
+        energia,
+      },
+    });
+
+    dialogRef.closed.subscribe((energiaAtualizada) => {
+      if (!energiaAtualizada) return;
+      this.energia.set(energiaAtualizada);
+    });
+  }
 }
