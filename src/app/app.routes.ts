@@ -43,6 +43,10 @@ export const routes: Routes = [
             (m) => m.PotenciaImpressora,
           ),
       },
+      {
+        path: 'energia',
+        loadComponent: () => import('./features/energia/energia').then((m) => m.Energia),
+      },
     ],
   },
 ];
