@@ -89,6 +89,7 @@ export class PotenciaImpressoraFormModal implements OnInit {
       }
 
       this.isSaving.set(true);
+      this.dialogRef.disableClose = true;
 
       const { uuidImpressora, potencia: potenciaEditada } = this.data;
 
@@ -110,6 +111,7 @@ export class PotenciaImpressoraFormModal implements OnInit {
         },
         error: (error) => {
           this.isSaving.set(false);
+          this.dialogRef.disableClose = false;
           this.errorMessage.set(extractHttpErrorMessage(error, this.defaultErrorMessage));
         },
       });
@@ -117,6 +119,7 @@ export class PotenciaImpressoraFormModal implements OnInit {
   }
 
   protected cancelar(): void {
+    if (this.isSaving()) return;
     this.dialogRef.close();
   }
 }

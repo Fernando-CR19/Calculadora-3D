@@ -10,7 +10,7 @@
     </app-field-wrapper>
 
     <ng-container modal-actions>
-      <button app-button type="button" class="px-2 py-1" (click)="cancelar()">Cancelar</button>
+      <button app-button type="button" class="px-2 py-1" (click)="cancelar()" [disabled]="isSaving()">Cancelar</button>
 
       <button app-button type="submit" class="px-2 py-1" [disabled]="isSaving()">
         {{ isSaving() ? 'Salvando...' : buttonLabel }}

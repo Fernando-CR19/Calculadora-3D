@@ -48,6 +48,7 @@ export class MaterialFormModal {
 
     await submit(this.materialForm, async (form) => {
       this.isSaving.set(true);
+      this.dialogRef.disableClose = true;
 
       const payload = { nome: form().value().nome.trim() };
       const uuid = this.data?.material?.uuid;
@@ -64,6 +65,7 @@ export class MaterialFormModal {
         },
         error: (error) => {
           this.isSaving.set(false);
+          this.dialogRef.disableClose = false;
           this.errorMessage.set(extractHttpErrorMessage(error, this.defaultErrorMessage));
         },
       });
@@ -71,6 +73,7 @@ export class MaterialFormModal {
   }
 
   protected cancelar(): void {
+    if (this.isSaving()) return;
     this.dialogRef.close();
   }
 }

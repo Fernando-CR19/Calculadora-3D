@@ -88,6 +88,7 @@ export class ImpressoraFormModal {
       }
 
       this.isSaving.set(true);
+      this.dialogRef.disableClose = true;
 
       const payload: ImpressoraRequestDto = {
         nome: nome.trim(),
@@ -109,6 +110,7 @@ export class ImpressoraFormModal {
         },
         error: (error) => {
           this.isSaving.set(false);
+          this.dialogRef.disableClose = false;
           this.errorMessage.set(extractHttpErrorMessage(error, this.defaultErrorMessage));
         },
       });
@@ -116,6 +118,7 @@ export class ImpressoraFormModal {
   }
 
   protected cancelar(): void {
+    if (this.isSaving()) return;
     this.dialogRef.close();
   }
 }

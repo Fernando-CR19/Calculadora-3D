@@ -22,7 +22,7 @@ export class FilamentoFormModal implements OnInit {
   protected readonly isSaving = signal(false);
   protected readonly data = inject<FilamentoFormData | null>(DIALOG_DATA, { optional: true });
   private readonly isUpdateMode: boolean = !!this.data?.filamento;
-  private readonly materiais = signal<MaterialResponseDto[]>([]);
+  protected readonly materiais = signal<MaterialResponseDto[]>([]);
 
   protected readonly modalTitle: string = this.isUpdateMode
     ? `Editar: ${this.data?.filamento?.descricao ?? ''}`
@@ -86,6 +86,7 @@ export class FilamentoFormModal implements OnInit {
       }
 
       this.isSaving.set(true);
+      this.dialogRef.disableClose = true;
 
       const payload = {
         cor: cor.trim(),
@@ -106,6 +107,7 @@ export class FilamentoFormModal implements OnInit {
         },
         error: (error) => {
           this.isSaving.set(false);
+          this.dialogRef.disableClose = false;
           this.errorMessage.set(extractHttpErrorMessage(error, this.defaultErrorMessage));
         },
       });
@@ -113,6 +115,7 @@ export class FilamentoFormModal implements OnInit {
   }
 
   protected cancelar(): void {
+    if (this.isSaving()) return;
     this.dialogRef.close();
   }
 }
