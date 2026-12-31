@@ -47,6 +47,10 @@ export const routes: Routes = [
         path: 'energia',
         loadComponent: () => import('./features/energia/energia').then((m) => m.Energia),
       },
+      {
+        path: 'acabamento',
+        loadComponent: () => import('./features/acabamento/acabamento').then((m) => m.Acabamento),
+      },
     ],
   },
 ];

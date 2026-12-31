@@ -1,0 +1,41 @@
+<section class="m-2 p-2 flex-1">
+  <header class="flex justify-between items-center px-2 p-1">
+    <h1>Acabamento</h1>
+    @if (!isLoading() && !errorMessage()) {
+      @if (acabamento() === null) {
+        <button type="button" app-button (click)="openCreateAcabamentoModal()">Cadastrar</button>
+      } @else {
+        <button type="button" app-button (click)="openUpdateAcabamentoModal()">Editar</button>
+      }
+    }
+  </header>
+  @if (isLoading()) {
+    <p role="status" class="text-left text-balance pl-2 my-5">Carregando...</p>
+  } @else if (errorMessage()) {
+    <p role="alert" class="text-error text-left text-balance pl-2 my-5">
+      {{ errorMessage() }}
+    </p>
+    <button app-button type="button" class="ml-2" (click)="loadAcabamento()">
+      Tentar novamente
+    </button>
+  } @else if (acabamento(); as acabamentoAtual) {
+    <div class="bg-brand text-on-brand rounded-lg p-3 my-5">
+      <dl class="grid grid-cols-[auto_1fr] gap-y-3 gap-x-6">
+        <dt>Última atualização:</dt>
+        <dd class="font-bold">{{ acabamentoAtual.updatedAt | date: 'dd/MM/yyyy' }}</dd>
+
+        <dt>Valor da hora trabalhada:</dt>
+        <dd class="font-bold">
+          {{ acabamentoAtual.valorHora | currency }}
+        </dd>
+
+        <dt>Valor por minuto trabalhado:</dt>
+        <dd class="font-bold">
+          {{ acabamentoAtual.valorPorMinuto | currency: 'BRL' : 'symbol' : '1.2-4' }}
+        </dd>
+      </dl>
+    </div>
+  } @else {
+    <p class="text-left text-balance pl-2 my-5">Nenhum acabamento cadastrado.</p>
+  }
+</section>

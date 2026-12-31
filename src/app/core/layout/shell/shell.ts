@@ -47,6 +47,7 @@ export class Shell {
     { nome: 'Filamentos', path: '/app/filamentos' },
     { nome: 'Impressoras', path: '/app/impressoras' },
     { nome: 'Energia', path: '/app/energia' },
+    { nome: 'Acabamento', path: '/app/acabamento' },
   ];
   protected readonly isMenuOpen = signal(false);
   private readonly menuButton = viewChild('menuButton', {
